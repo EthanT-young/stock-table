@@ -155,8 +155,10 @@ body {
   perspective: 3200px;
 }
 
-/* "backwards" applies the start of the flip before it plays, and removes the transform
-   once it ends, so the finished section is a normal flat element again. */
+/* "backwards" holds the first keyframe (card back showing) during the delay FlipReveal
+   sets, so a staggered section doesn't show its face before it flips. Because the fill
+   mode isn't "forwards", the transform is dropped when the flip ends, and the finished
+   section is a normal flat element again. */
 .flip-card {
   position: relative;
   transform-style: preserve-3d;
