@@ -19,8 +19,9 @@ export interface Ticker {
   suit: Suit;
 }
 
-// `readonly Ticker[]` is like an unmodifiable List<Ticker> in Java:
-// the compiler rejects any code that tries to add, remove or replace entries.
+// `readonly Ticker[]` makes the compiler reject code that adds, removes or replaces
+// entries. The check is compile-time only and shallow: at runtime this is an ordinary
+// array, and each ticker's own fields can still be changed.
 export const TICKERS: readonly Ticker[] = [
   { symbol: "AAPL", displayName: "Apple", suit: "spade" },
   { symbol: "AMD", displayName: "Advanced Micro Devices", suit: "heart" },
