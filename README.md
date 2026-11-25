@@ -47,7 +47,7 @@ day to appear.
 | Price chart with 5D / 1M / 3M ranges, green or red by the range's change                               | `src/components/stock/price-chart.tsx` (Recharts)                                  |
 | Company logos                                                                                          | `public/logos/`, downloaded once from AlphaVantage's logo server (`npm run logos`) |
 | Loading animations: a roulette wheel for the chart, a card flip for the other sections                 | `roulette-loader.tsx`, `card-back.tsx`, `flip-reveal.tsx`                          |
-| Phone layout: the price table uses short dates and hides the volume column                             | Tailwind breakpoints throughout                                                    |
+| Phone layout: the price table uses shorter dates and volumes so all four columns fit                   | Tailwind breakpoints throughout                                                    |
 | "Spin for a company", which picks a random company with the roulette wheel                             | `src/components/directory/deal-button.tsx`                                         |
 | 404 page for unknown symbols, and lowercase URLs redirect to uppercase (`/stock/aapl` → `/stock/AAPL`) | `src/app/stock/[symbol]/page.tsx`, `not-found.tsx`                                 |
 
@@ -62,7 +62,7 @@ The Company Overview API is premium-only, so I had to pull the company details f
 | Market cap                 | Estimated: shares outstanding (`SHARES_OUTSTANDING`, latest quarter) × latest close. Marked "est." with a popup explaining the calculation. AlphaVantage returns no share count for XOM, so its market cap shows "N/A" |
 | Description, industry      | No free source, so shown as "N/A"                                                                                                                                                                                      |
 
-In case the Company Overview API becomes free again, the app checks once a day whether
+In case the Company Overview API becomes free again, the app checks once a week whether
 `OVERVIEW` works for the configured key. With a premium key, every field comes from
 `OVERVIEW` and none of the workarounds run.
 
