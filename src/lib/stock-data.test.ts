@@ -193,6 +193,28 @@ describe("getCompanyProfile with a free key", () => {
     expect(calls.filter((c) => c === "LISTING_STATUS")).toHaveLength(1);
   });
 
+  it("asks for a missing share count only once", async () => {
+    const { getCompanyProfile, calls } = setup({
+      ...freeKeyAnswers,
+      SHARES_OUTSTANDING: JSON.stringify({ symbol: "TSLA", data: [] }),
+    });
+    expect((await getCompanyProfile("TSLA")).marketCap).toBeNull();
+    await getCompanyProfile("TSLA");
+    expect(calls.filter((c) => c === "SHARES_OUTSTANDING TSLA")).toHaveLength(
+      1,
+    );
+  });
+
+  it("uses the snapshot's share count when AlphaVantage has none", async () => {
+    const { getCompanyProfile } = setup({
+      ...freeKeyAnswers,
+      SHARES_OUTSTANDING: JSON.stringify({ symbol: "AAPL", data: [] }),
+    });
+    expect((await getCompanyProfile("AAPL")).marketCap?.sharesAsOf).toBe(
+      "2026-06-30",
+    );
+  });
+
   it("uses snapshot data when live calls fail", async () => {
     const { getCompanyProfile } = setup({
       TIME_SERIES_DAILY: RATE_LIMITED,

@@ -223,16 +223,29 @@ export function createStockData(deps: StockDataDeps) {
     return table?.[symbol] ?? deps.snapshot.listing(symbol)?.value ?? null;
   }
 
-  function loadShares(symbol: string): Promise<SharesOutstanding | null> {
-    return load(
+  async function loadShares(symbol: string): Promise<SharesOutstanding | null> {
+    const shares = await load<SharesOutstanding | null>(
       `shares:${symbol}`,
       MAX_AGE_MS.shares,
-      async () =>
-        parseSharesOutstanding(
-          await fetchJson({ function: "SHARES_OUTSTANDING", symbol }),
-        ),
+      async () => {
+        try {
+          return parseSharesOutstanding(
+            await fetchJson({ function: "SHARES_OUTSTANDING", symbol }),
+          );
+        } catch (error) {
+          // AlphaVantage has no share count for this company (XOM, for example).
+          // Returning null lets cached() store that answer like a success. If this threw
+          // instead, nothing would be stored and every page view would ask again.
+          if (error instanceof AlphaVantageError && error.kind === "no-data") {
+            return null;
+          }
+          throw error;
+        }
+      },
       () => deps.snapshot.shares(symbol),
     );
+    // When AlphaVantage has no count, use the snapshot's older one if there is one.
+    return shares ?? deps.snapshot.shares(symbol)?.value ?? null;
   }
 
   /** Daily prices, newest first, or null if none are available anywhere. */

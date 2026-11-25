@@ -16,6 +16,11 @@ export type ProblemKind =
   | "rate-limit"
   /** Permanent for this key: the endpoint or option needs a paid plan. Safe to cache. */
   | "premium"
+  /**
+   * The request worked but AlphaVantage has no data for this symbol (XOM has no share
+   * count, for example). Asking again soon gets the same reply, so it is safe to cache.
+   */
+  | "no-data"
   /** Anything else (bad symbol, missing key, unexpected shape). Never cached. */
   | "error";
 

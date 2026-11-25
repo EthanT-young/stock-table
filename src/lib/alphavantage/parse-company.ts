@@ -202,7 +202,7 @@ export function parseSharesOutstanding(body: unknown): SharesOutstanding {
 
   if (newest === null) {
     throw new AlphaVantageError({
-      kind: "error",
+      kind: "no-data",
       message: "SHARES_OUTSTANDING returned no usable data.",
     });
   }
