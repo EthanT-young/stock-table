@@ -16,9 +16,11 @@ const SHOW_RESULT_MS = 900;
  * "Spin for a company": opens an overlay where the roulette spins and lands on a random
  * company from the collection, then opens that company's page.
  *
- * The overlay is a native <dialog> opened with showModal(): the browser keeps keyboard
- * focus inside it, dims the page behind it, and closes it on Esc. Closing it (Esc or the
- * Cancel button) stops the deal before anything happens.
+ * The overlay is a native <dialog> opened with showModal(): the browser makes the page
+ * behind it inert, so Tab only moves through the dialog (and the browser's own toolbar),
+ * and Esc closes it. The dimming comes from the backdrop class below. Closing it (Esc or
+ * the X button, labeled "Cancel" for screen readers) cancels the deal, unless the
+ * company's page has already started opening.
  */
 export function DealButton() {
   const router = useRouter();
@@ -84,7 +86,7 @@ export function DealButton() {
         ref={dialogRef}
         aria-labelledby="deal-heading"
         onClose={() => {
-          clearTimers(); // closing (Esc or Cancel) cancels the deal
+          clearTimers(); // closing (Esc or the X button) cancels the deal
           setDeal(null);
         }}
         className="relative m-auto w-[min(92vw,380px)] rounded-md border border-border bg-surface p-6 text-ink shadow-2xl backdrop:bg-ink/60"
