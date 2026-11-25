@@ -50,9 +50,10 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// The rate-limit check must run BEFORE the premium check: AlphaVantage's rate-limit
-// messages also mention "premium plans" (as an upsell), and mistaking a temporary rate
-// limit for a permanent premium answer would cache the wrong thing for 24 hours.
+// The rate-limit check must run BEFORE the premium check. AlphaVantage's rate-limit
+// messages end with an upsell ("...instantly unlock all premium endpoints") that also
+// matches PREMIUM_PATTERN. Read as a premium answer, a temporary rate limit could make
+// the OVERVIEW check cache "premium-only" for 7 days.
 const RATE_LIMIT_PATTERN =
   /rate limit|requests per (second|minute|day)|sparingly|call frequency/i;
 const PREMIUM_PATTERN = /premium endpoint|premium feature|premium function/i;
